@@ -20,10 +20,26 @@ namespace TDDMicroExercises.TirePressureMonitoringSystem
         }
 
         [Fact]
-        public void Foo()
+        public void AlarmIsOffByDefault()
         {
-            Alarm alarm = new Alarm();
+            Alarm alarm = new Alarm(new MockSensor(20));
             Assert.False(alarm.AlarmOn);
+        }
+
+        [Fact]
+        public void AlarmTurnsOnWhenPressureIsTooLow()
+        {
+            Alarm alarm = new Alarm(new MockSensor(16));
+            alarm.Check();
+            Assert.True(alarm.AlarmOn);
+        }
+
+        [Fact]
+        public void AlarmTurnsOnWhenPressureIsTooHigh()
+        {
+            Alarm alarm = new Alarm(new MockSensor(22));
+            alarm.Check();
+            Assert.True(alarm.AlarmOn);
         }
     }
 }
