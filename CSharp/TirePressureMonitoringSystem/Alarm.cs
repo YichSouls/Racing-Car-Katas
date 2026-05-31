@@ -1,15 +1,18 @@
+using System;
+
 namespace TDDMicroExercises.TirePressureMonitoringSystem
 {
     public class Alarm
     {
         private const double LowPressureThreshold = 17;
         private const double HighPressureThreshold = 21;
+        private readonly ISensor _sensor;
+        private bool _alarmOn = false;
 
-        Sensor _sensor = new Sensor();
-
-        bool _alarmOn = false;
-        private long _alarmCount = 0;
-
+        public Alarm(ISensor sensor)
+        {
+            _sensor = sensor;
+        }
 
         public void Check()
         {
@@ -18,13 +21,9 @@ namespace TDDMicroExercises.TirePressureMonitoringSystem
             if (psiPressureValue < LowPressureThreshold || HighPressureThreshold < psiPressureValue)
             {
                 _alarmOn = true;
-                _alarmCount += 1;
             }
         }
 
-        public bool AlarmOn
-        {
-            get { return _alarmOn; }
-        }
+        public bool AlarmOn => _alarmOn;
     }
 }

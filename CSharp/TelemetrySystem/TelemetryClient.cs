@@ -2,7 +2,20 @@ using System;
 
 namespace TDDMicroExercises.TelemetrySystem
 {
-    public class TelemetryClient
+    public interface ITelemetryClient
+    {
+        bool OnlineStatus { get; }
+
+        void Connect(string telemetryServerConnectionString);
+
+        void Disconnect();
+
+        void Send(string message);
+
+        string Receive();
+    }
+
+    public class TelemetryClient : ITelemetryClient
     {
         public const string DiagnosticMessage = "AT#UD";
 

@@ -2,23 +2,33 @@ using System;
 
 namespace TDDMicroExercises.TirePressureMonitoringSystem
 {
-    public class Sensor
+    public interface ISensor
     {
-        const double Offset = 16;
+        double PopNextPressurePsiValue();
+    }
+
+    public class Sensor : ISensor
+    {
+        private const double offset = 16;
+        private readonly Random _random;
+
+        public Sensor(Random random)
+        {
+            _random = random;
+        }
 
         public double PopNextPressurePsiValue()
         {
-            double pressureTelemetryValue;
-            SamplePressure(out pressureTelemetryValue);
+            double pressureTelemetryValue = SamplePressure();
 
-            return Offset + pressureTelemetryValue;
+            return offset + pressureTelemetryValue;
         }
 
-        private static void SamplePressure(out double pressureTelemetryValue)
+        private double SamplePressure()
         {
             // placeholder implementation that simulate a real sensor in a real tire
-            Random basicRandomNumbersGenerator = new Random();
-            pressureTelemetryValue = 6 * basicRandomNumbersGenerator.NextDouble() * basicRandomNumbersGenerator.NextDouble();
+            double pressureTelemetryValue = 6 * _random.NextDouble() * _random.NextDouble();
+            return pressureTelemetryValue;
         }
     }
 }
